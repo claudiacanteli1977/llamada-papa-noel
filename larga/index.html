@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Papá Noel te está llamando</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b0d14;color:#fff;font-family:system-ui,sans-serif;height:100dvh;display:grid;place-items:center;overflow:hidden}
+#c{position:relative;aspect-ratio:9/16;height:min(100dvh,177.7vw);overflow:hidden;background:#151a2b;container-type:inline-size}
+.p{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3.5cqw;padding:7cqw;text-align:center}.on{display:flex}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}h1{font-size:8.5cqw;margin:0}h2{font-size:5.4cqw;margin:2cqw 0 0}p{font-size:4.3cqw;margin:0;line-height:1.35}
+button,label{font:700 5cqw system-ui;border:0;border-radius:9cqw;padding:4cqw 6cqw;background:#c81e2b;color:#fff;cursor:pointer}label{background:#2c3554}input[type=file]{display:none}
+input[type=text]{width:100%;font:600 5.5cqw system-ui;padding:3.5cqw 4cqw;border-radius:4cqw;border:0;text-align:center}
+#ini{justify-content:flex-start;overflow-y:auto;background:radial-gradient(#3a1420,#0b0d14)}#ini button,#ini label{width:100%}.sec{background:#2c3554}
+.box{background:#ffffff12;border-radius:4cqw;padding:4cqw;text-align:left;width:100%}.box p{margin:1.5cqw 0}
+#ll{background:linear-gradient(#000a,#000d);justify-content:space-between;padding:16cqw 8cqw}
+#at{width:24cqw;height:24cqw;border-radius:50%;background:#1fae54;font-size:10cqw;padding:0;animation:s 1s infinite}@keyframes s{50%{transform:scale(1.12) rotate(8deg)}}
+#q{justify-content:flex-end;padding-bottom:12cqw;background:linear-gradient(transparent 50%,#000b)}#q button{width:100%;font-size:6cqw}#q .g{background:#1fae54}#q .o{background:#d98a12}#aviso{color:#ffd27a}
+#qt{font:700 5.4cqw system-ui;text-shadow:0 .5cqw 2cqw #000;margin-bottom:2cqw}
+#carta{position:absolute;left:12%;right:12%;top:18%;background:#fbf4e2;color:#3b2412;border-radius:2cqw;padding:5cqw 5cqw 6cqw;box-shadow:0 2cqw 6cqw #000a;transform:rotate(-3deg) scale(.6);opacity:0;transition:all .9s cubic-bezier(.2,.9,.3,1.3);text-align:center;pointer-events:none;z-index:5}
+#carta.ver{opacity:1;transform:rotate(-3deg) scale(1)}#carta .t{font:400 7cqw 'Great Vibes',cursive}#carta .n{font:400 13cqw 'Great Vibes',cursive;color:#9c1c1c;line-height:1.1}
+#carta img{width:46%;aspect-ratio:1;object-fit:cover;border:1.5cqw solid #fff;box-shadow:0 1cqw 2cqw #0005;transform:rotate(4deg);margin:2cqw 0;display:none}#carta .ok{font:700 4cqw system-ui;color:#1d7a3a;margin-top:2cqw}
+#hud{position:absolute;top:3cqw;left:0;right:0;text-align:center;font:600 3.6cqw system-ui;text-shadow:0 .3cqw 1cqw #000;display:none;z-index:4}#hud i{display:inline-block;width:2.2cqw;height:2.2cqw;border-radius:50%;background:#e33;margin-right:1.5cqw;animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
+#lib{position:absolute;left:55%;right:5%;top:49.6%;text-align:center;font:400 9cqw 'Great Vibes',cursive;color:#a8741a;text-shadow:0 0 2cqw #ffd76a;opacity:0;transition:opacity 1.2s;z-index:4;transform:rotate(-2deg)}#lib.ver{opacity:1}
+#esc{position:absolute;left:8%;right:8%;bottom:9%;font:700 5cqw system-ui;text-align:center;text-shadow:0 .5cqw 2cqw #000;display:none;z-index:4}</style>
+<div id=c><video id=vv playsinline preload=auto></video><canvas id=cv></canvas>
+<div id=hud><i></i>Videollamada · Polo Norte · <span id=tmr>00:00</span></div>
+<div id=lib></div><div id=esc>🎤 ¡Contale a Papá Noel!</div>
+<div id=carta><div class=t>Querido Papá Noel</div><img id=fo alt=""><div class=t>con cariño,</div><div class=n id=cn>Sofi</div><div class=ok>✔ Pedido registrado</div></div>
+<div id=ini class="p on"><h1>🎅 Papá Noel te está llamando</h1><p>Escribí el nombre del nene o la nena y Papá Noel lo va a llamar por su nombre.</p>
+<input type=text id=nm value="Sofi" placeholder="Nombre o apodo" maxlength=20 aria-label="Nombre del nene o la nena"><p id=nmok style="font-size:3.6cqw"></p>
+<label>📷 Poner su foto (opcional)<input type=file accept="image/*" id=f></label><p id=ok style="font-size:3.6cqw">La foto aparece en la carta. No sale de tu celular.</p>
+<button id=em>📞 Llamar a Papá Noel</button><button id=em2 class=sec>🌟 Llamada de Nochebuena</button><p id=aviso></p>
+<div class=box><h2>Cómo funciona</h2><p>1. Escribí el nombre y, si querés, poné su foto.</p><p>2. Subí el volumen, tocá “Llamar” y dale el celular.</p><p>3. Atiende y Papá Noel le habla desde su fábrica: le pregunta por su carta, si se portó bien, si ayuda en casa, le muestra el taller y los renos… y lo despide hasta Nochebuena. Contesta con los botones.</p>
+<h2>Las dos llamadas</h2><p><b>📞 Primera llamada:</b> cuando quieras, desde hoy. Dura unos 3 minutos.</p><p><b>🌟 Nochebuena:</b> el 24 de diciembre, todo el día y hasta la 1 de la mañana del 25.</p><p>Guardá este link: es el mismo para las dos.</p></div></div>
+<div id=ll class=p><div><h1>Papá Noel</h1><p>Videollamada desde el Polo Norte…</p></div><button id=at aria-label=Atender>📞</button></div>
+<div id=q class=p><div id=qt></div><button class=g id=bsi></button><button class=o id=bno></button></div>
+<div id=f2 class=p style="background:#000b"><h1>Llamada terminada</h1><p id=f2t>🎅 Papá Noel te vuelve a llamar en Nochebuena, el 24 de diciembre.</p><button onclick="location.reload()">Volver al inicio</button></div></div>
+<script>{
+const V="v/",PRUEBA=true,$=i=>document.getElementById(i),vv=$("vv");
+// preguntas: [clip pregunta ya dicho, texto, boton si, boton no, clip si, clip no]
+const QS=[
+ ["¿Te portaste bien este año?","¡Sí, re bien!","Más o menos…","Ds","Dn"],
+ ["¿Ayudás en casa?","¡Sí, ayudo!","No mucho…","Es","En"],
+ ["¿Tenés hermanos o hermanitas?","¡Sí, tengo!","No tengo","Fs","Fn"],
+ ["¿Alguna vez viste la nieve?","¡Sí, la vi!","Nunca la vi","Gs","Gn"],
+ ["¿Le vas a dejar galletitas y leche?","¡Sí, le dejo!","¡Y zanahorias para los renos!","Hs","Hs"]];
+let ctx,tm,modo,buf,amb,ambG,t0,tt;
+const NOMS=new Set(["aaron", "abel", "abi", "abigail", "abril", "abuela", "abuelo", "adrian", "agos", "agostina", "agus", "agustin", "agustina", "ailen", "ainara", "ainhoa", "aitana", "alan", "alba", "ale", "alejandra", "alejo", "alexia", "alfonsina", "alfonso", "alina", "allegra", "alma", "amanda", "ambar", "amelia", "amparo", "ana", "angela", "angeles", "anita", "anto", "antonella", "antonia", "ariana", "augusto", "aurora", "ayelen", "azul", "barbara", "barbi", "bastian", "bauti", "bautista", "bel", "belen", "benicio", "benita", "benja", "benjamin", "benjamina", "bernardo", "bianca", "blas", "brenda", "briana", "brisa", "bruno", "cami", "camila", "camilo", "campeon", "campeona", "cande", "candela", "carla", "carmela", "carmen", "caro", "carolina", "cata", "catalina", "catriel", "ceci", "cecilia", "celeste", "chiara", "cielo", "ciro", "clara", "clarita", "clemen", "clementina", "coni", "constanza", "cristian", "daira", "dalia", "dani", "daniel", "daniela", "dante", "delfi", "delfina", "dulce", "dylan", "elena", "elias", "elisa", "eloisa", "ema", "emanuel", "emi", "emilia", "emilio", "emma", "enzo", "esperanza", "esteban", "estefania", "estrella", "eva", "eze", "ezequiel", "facu", "facundo", "fani", "fausto", "fede", "federico", "feli", "felicitas", "felipe", "fermin", "fernando", "fiore", "fiorella", "fito", "flor", "florencia", "fran", "francesca", "francisca", "francisco", "franco", "gabi", "gabriel", "gael", "gala", "gaspar", "genaro", "gina", "gino", "giuliana", "gonzalo", "guada", "guadalupe", "guido", "guille", "guillermina", "helena", "ian", "iara", "ignacio", "inaki", "ines", "isa", "isabel", "isabella", "itati", "ivana", "ivo", "jana", "jaz", "jazmin", "jere", "jeremias", "jimena", "joaco", "joaquin", "joel", "jonas", "jose", "josefina", "josue", "juampi", "juan", "juan-cruz", "juan-ignacio", "juana", "juani", "juli", "julia", "julian", "juliana", "julieta", "justina", "kevin", "kiara", "lara", "laura", "lautaro", "lauti", "leo", "leon", "lia", "liam", "lionel", "lisandro", "liz", "lola", "lorenza", "lorenzo", "lourdes", "lu", "luca", "lucas", "lucho", "lucia", "luciana", "luciano", "lucila", "lucio", "ludmi", "ludmila", "luna", "lupe", "lupita", "maga", "magali", "maia", "mailen", "maite", "male", "malena", "mama", "manu", "manuel", "manuela", "mar", "mara", "marco", "marcos", "marga", "margarita", "maria", "maria-jose", "maria-paz", "mariano", "maribel", "marti", "martin", "martina", "mateito", "mateo", "mati", "matias", "matilda", "mauro", "maxi", "maximo", "mechi", "melina", "mercedes", "mia", "mica", "micaela", "mila", "milagros", "milena", "mili", "milo", "mora", "more", "morena", "nacho", "nahiara", "nahuel", "naiara", "natalia", "nati", "nerea", "nico", "nicolas", "nicole", "nina", "noah", "noelia", "nora", "octavio", "olga", "oli", "oliver", "olivia", "ornella", "pablo", "paloma", "papa", "patricio", "pau", "paula", "paz", "pedro", "pia", "pilar", "pili", "priscila", "rafa", "rafael", "rafaela", "ramiro", "ramon", "regina", "renata", "renzo", "ro", "rocio", "rodrigo", "romina", "roque", "rosario", "sabrina", "salvador", "samuel", "santi", "santiago", "santino", "sara", "sarita", "seba", "sebastian", "selena", "serena", "simon", "simona", "sofi", "sofia", "sol", "solana", "tamara", "tania", "tatiana", "teo", "tere", "teresa", "thais", "theo", "thiago", "tia", "tiago", "timoteo", "tio", "tizi", "tiziana", "tobias", "tomas", "tomi", "toto", "trini", "trinidad", "uma", "uriel", "vale", "valentin", "valentina", "valentino", "valeria", "vicente", "vicky", "victoria", "viole", "violeta", "wanda", "wenceslao", "ximena", "yamila", "zair", "zaira", "zoe"]),sl=s=>s.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g,"-");
+const chk=()=>{const n=$("nm").value.trim();$("nmok").textContent=!n?"":NOMS.has(sl(n))?"✔ Papá Noel va a decir “"+n+"”":"Ese nombre no lo tenemos grabado: Papá Noel lo saluda sin nombre, y el nombre aparece escrito en su carta."};$("nm").oninput=chk;chk();
+const show=i=>{for(const e of document.querySelectorAll(".p"))e.classList.toggle("on",e.id==i)},w=t=>new Promise(r=>setTimeout(r,t));
+// precarga completa (blob) y foto del ultimo cuadro: el cambio de escena no se traba ni pasa por negro
+const pre={},lista={},cv=$("cv"),cx=cv.getContext("2d");
+const precarga=n=>{if(!pre[n])pre[n]=fetch(V+n+".mp4").then(r=>r.ok?r.blob():Promise.reject()).then(b=>lista[n]=URL.createObjectURL(b)).catch(()=>{})};
+const foto=()=>{try{if(vv.videoWidth&&vv.style.display=="block"){cv.width=vv.videoWidth;cv.height=vv.videoHeight;cx.drawImage(vv,0,0);cv.style.display="block"}}catch(e){}};
+const play=(n,sig)=>new Promise(r=>{foto();vv.style.display="block";vv.onplaying=()=>{cv.style.display="none";vv.onplaying=null};vv.src=lista[n]||V+n+".mp4";vv.currentTime=0;vv.onended=r;vv.onerror=()=>{cv.style.display="none";r()};vv.play().catch(()=>{cv.style.display="none";r()});if(sig)sig.forEach(precarga)});
+const pregunta=(t,a,b)=>new Promise(r=>{$("qt").textContent=t;$("bsi").textContent=a;$("bno").textContent=b;$("bsi").onclick=()=>{show("");r(1)};$("bno").onclick=()=>{show("");r(0)};show("q")});
+$("f").onchange=e=>{const x=e.target.files[0];if(x){$("fo").src=URL.createObjectURL(x);$("fo").style.display="inline-block";$("ok").textContent="Foto lista ✔ (no sale de tu celular)"}};
+function abierta24(){const d=new Date(),m=d.getMonth(),dd=d.getDate(),h=d.getHours();return PRUEBA||(m==11&&dd==24)||(m==11&&dd==25&&h<1)}
+function ring(){for(const d of[0,.25,.5,.75]){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+d;o.frequency.value=d%.5?988:784;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.25)}navigator.vibrate&&navigator.vibrate(400)}
+const cargaAmb=()=>fetch(V+"fabrica.mp3").then(r=>r.arrayBuffer()).then(a=>ctx.decodeAudioData(a)).then(b=>amb=b).catch(()=>{});
+const ambOn=()=>{if(!ctx||!amb)return;const s=ctx.createBufferSource();s.buffer=amb;s.loop=true;ambG=ctx.createGain();ambG.gain.value=0;ambG.gain.linearRampToValueAtTime(.22,ctx.currentTime+2);s.connect(ambG).connect(ctx.destination);s.start()};
+const ambOff=()=>{if(ambG)ambG.gain.linearRampToValueAtTime(0,ctx.currentTime+1.5)};
+const reloj=()=>{t0=Date.now();$("hud").style.display="block";tt=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$("tmr").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500)};
+const llamar=m=>{modo=m;$("cn").textContent=($("nm").value||"").trim()||"Sofi";try{ctx=new AudioContext()}catch(e){}buf=null;const k=sl($("nm").value);const kk=NOMS.has(k)?k:"_sin";
+ fetch((modo==2?"../n24/":"../n/")+(kk[0]=="_"?"sin":kk[0])+".json").then(r=>r.json()).then(j=>Uint8Array.from(atob(j[kk]),c=>c.charCodeAt(0)).buffer).then(a=>ctx.decodeAudioData(a)).then(b=>buf=b).catch(()=>{});
+ if(modo==1&&ctx)cargaAmb();(modo==2?["nb"]:["e0","si","no","A"]).forEach(precarga);show("ll");ctx&&ring();tm=setInterval(()=>ctx&&ring(),2000)};
+const voz=()=>{if(ctx&&buf){const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start(ctx.currentTime+.25)}};
+$("em").onclick=()=>llamar(1);
+$("em2").onclick=()=>{if(!abierta24()){$("aviso").textContent="🌟 Esta llamada se abre el 24 de diciembre (todo el día, hasta la 1 de la mañana del 25).";return}llamar(2)};
+$("at").onclick=async()=>{clearInterval(tm);show("");
+ if(modo==2){const pn=play("nb");voz();await pn;$("f2t").textContent="🎄 ¡Feliz Navidad!";show("f2");return}
+ ambOn();reloj();
+ const pe=play("e0",["si","no"]);voz();await pe;
+ // 1) la carta
+ if(await pregunta("¿Ya le escribiste la carta a Papá Noel?","¡Sí, ya la escribí!","Todavía no")){const p=play("si",["A"]);await w(2200);$("carta").classList.add("ver");await w(3600);$("carta").classList.remove("ver");await p}else await play("no",["A"]);
+ // 2) que queres para Navidad: escucha
+ await play("A",["B2","C"]);$("esc").style.display="block";await play("B2");$("esc").style.display="none";await play("C",["Ds","Dn"]);
+ // 3) preguntas de si / no
+ for(let i=0;i<QS.length;i++){const[t,a,b,cs,cn]=QS[i],nx=QS[i+1];const r=await pregunta(t,a,b);await play(r?cs:cn,nx?[nx[3],nx[4]]:["T1","T2"])}
+ // 4) el taller y los renos
+ await play("T1",["T2"]);await play("T2",["Q"]);await play("Q",["P","S"]);
+ // la comida y el secreto
+ await pregunta("¿Qué es lo que más te gusta comer en Navidad?","¡El pan dulce!","¡Todo!");await play("P",["S","L"]);await play("S",["L","J"]);
+ $("lib").textContent="★ "+(($("nm").value||"").trim()||"Sofi")+" ★";const pl=play("L",["J"]);await w(7000);$("lib").classList.add("ver");await pl;$("lib").classList.remove("ver");
+ // 5) despedida
+ await play("J");ambOff();clearInterval(tt);$("hud").style.display="none";vv.style.display="none";cv.style.display="none";show("f2")};
+}</script></html>
